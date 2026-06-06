@@ -1,0 +1,102 @@
+프로젝트 생성
+- Name: "team"
+- Language: Java
+- Type: Gradle - Groovy
+- Group: "com.test"
+- Artifact: "team"
+- Package name: "com.test.java"
+- Java: 21
+- Packaging: jar
+- Dependencies:
+    - Spring Web
+    - Lombok
+    - Oracle Driver
+    - Thymeleaf
+    - Spring Boot DevTools
+    - Spring Data JPA
+
+DB 설정 > 주석
+- build.gracle > refresh
+
+
+
+파일
+- "com.test.java.controller" > "MainController.java"
+- templates > "index.html"
+
+
+CI/CD
+- GitHub Actions
+- Jenkins
+
+
+CI
+- 구현 > 저장소(GitHub) push > GitHub Actions(명령어) 실행 > 아주 다양한 명령
+  > push 소스 > 빌드(*.jar) > 도커 이미지 생성 > Docker Hub push
+
+GitHub Actions 스크립트 파일(yml) 생성하기
+- 로컬 생성 > push > 사용
+- GitHub 생성 > 사용
+
+- 프로젝트 루트 > .github > workflows > *.yml
+                                      > ci-cd.yml
+
+- $ git init
+- $ git add .
+- $ git commit -m "init"
+- $ git remote add origin https://github.com/pinnpublic/team.git
+- $ git branch -M main
+- $ git push -u origin main
+
+push 에러 발생 > ci-cd.yml 때문에 > workflow 권한이 없어서
+- 프로필 > Settings > Developer Settings > Person access tokens > Tokens(classic) > 
+- 윈도우 자격 증명 관리자 > Windows 자격 증명 > github 관련 항목 삭제
+
+
+도커 허브 이미지 푸시 검증
+$ docker run -d --name team -p 8080:8080 pinnpublic/team
+
+
+
+
+
+
+CD
+
+
+
+=============================================
+
+DB 추가
+
+DB 설정 > 주석 해제
+- build.gracle > refresh
+- application.yml
+    - application-dev.yml
+    - application-prod.yml
+
+파일
+- com.test.java.controller > MainController.java
+- templates > "list.html"
+
+- "scripts" > "init.sql"
+
+- "com.test.java.entity" > "Team.java"
+- "com.test.java.repository" > "TeamRepository.java"(I)
+
+구현 완료 > CI/CD
+- Dockerfile > 스프링 부트 이미지
+- 도커 컴포즈 > docker-compose.yml > 스프링 부트 + 오라클
+
+
+
+
+
+
+
+
+
+
+
+
+    
